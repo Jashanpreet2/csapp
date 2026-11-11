@@ -1,0 +1,3 @@
+The code is buggy because -y for INT_MIN results in INT_MIN,
+So even though subtracting INT_MIN from -4 won't overflow, the check
+is checking whether adding INT_MIN to -4 will overflow which would be true.
