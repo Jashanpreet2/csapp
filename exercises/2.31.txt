@@ -1,0 +1,5 @@
+Ans. x+y could overflow/underflow but the result-x or result-y will result in y and x respectively
+because the operation will conversely underflow/overflow.
+For example, adding two 4 bit two's complement numbers x=7 and y = 7
+x+y=7+7=14-16=-2
+-2-7=-9+16=7 == x
