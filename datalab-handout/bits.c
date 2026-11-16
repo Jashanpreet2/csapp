@@ -186,7 +186,7 @@ int allOddBits(int x) {
  *   Rating: 2
  */
 int negate(int x) {
-  return 0x80000000 ^ x;
+  return ~x+1;
 }
 //3
 /* 
@@ -198,6 +198,7 @@ int negate(int x) {
  *   Max ops: 15
  *   Rating: 3
  */
+ 
 int isAsciiDigit(int x) {
   return 2;
 }
@@ -209,7 +210,8 @@ int isAsciiDigit(int x) {
  *   Rating: 3
  */
 int conditional(int x, int y, int z) {
-  return 2;
+  x = ~(!!x)+1;
+  return (x&y) || ((~x)&z);
 }
 /* 
  * isLessOrEqual - if x <= y  then return 1, else return 0 
@@ -219,7 +221,7 @@ int conditional(int x, int y, int z) {
  *   Rating: 3
  */
 int isLessOrEqual(int x, int y) {
-  // return ;
+  return !(y + negate(x) & 0x80000000);
 }
 //4
 /* 
@@ -231,7 +233,8 @@ int isLessOrEqual(int x, int y) {
  *   Rating: 4 
  */
 int logicalNeg(int x) {
-  return 2;
+  unsigned int xu = x;
+  return ~((~xu+1) | xu) >> 31;
 }
 /* howManyBits - return the minimum number of bits required to represent x in
  *             two's complement
@@ -246,6 +249,9 @@ int logicalNeg(int x) {
  *  Rating: 4
  */
 int howManyBits(int x) {
+  int total = 0;
+  total = total + x & 1;
+  x = x >> 1;
   return 0;
 }
 //float
